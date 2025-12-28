@@ -2,6 +2,7 @@ import * as React from "react";
 import { cast, createCast } from "ts-safe-cast";
 
 import { getFolderArchiveDownloadUrl, getProductFileDownloadInfos } from "$app/data/products";
+import { createRichContentPageView } from "$app/data/rich_content_page_views";
 import { RichContent, RichContentPage } from "$app/parsers/richContent";
 import { assertDefined } from "$app/utils/assert";
 import FileUtils from "$app/utils/file";
@@ -255,6 +256,17 @@ const WithContent = ({
     [pages],
   );
   const purchaseInfo = { purchaseId: props.purchase?.id ?? null, redirectId: props.redirect_id, token: props.token };
+
+  // Track page views for content analytics
+  React.useEffect(() => {
+    if (!activePage?.page_id) return;
+
+    void createRichContentPageView({
+      richContentId: activePage.page_id,
+      urlRedirectId: props.redirect_id,
+      purchaseId: props.purchase?.id ?? null,
+    });
+  }, [activePage?.page_id, props.redirect_id, props.purchase?.id]);
 
   return (
     <Layout

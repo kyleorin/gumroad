@@ -222,6 +222,7 @@ Rails.application.routes.draw do
         resources :devices, only: :create
         resources :installments, only: :show
         resources :consumption_analytics, only: [:create], format: :json
+        resources :rich_content_page_views, only: [:create], format: :json
         resources :media_locations, only: [:create], format: :json
         resources :sessions, only: [:create], format: :json
         resources :feature_flags, only: [:show], format: :json
@@ -932,6 +933,7 @@ Rails.application.routes.draw do
         resources :products, only: [:show] do
           resources :product_posts, only: [:index]
           resources :existing_product_files, only: [:index]
+          resources :content_page_analytics, only: [:index]
         end
         resources :utm_links, only: [:index, :new, :create, :edit, :update, :destroy] do
           collection do
@@ -981,6 +983,7 @@ Rails.application.routes.draw do
     root to: "public#home"
 
     resources :consumption_analytics, only: [:create], format: :json
+    resources :rich_content_page_views, only: [:create], format: :json
     resources :media_locations, only: [:create], format: :json
 
     # webhook providers
@@ -1128,6 +1131,7 @@ Rails.application.routes.draw do
     end
 
     resources :consumption_analytics, only: [:create], format: :json
+    resources :rich_content_page_views, only: [:create], format: :json
     resources :media_locations, only: [:create], format: :json
 
     resources :purchases, only: [:update] do

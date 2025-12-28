@@ -65,6 +65,7 @@ import { useIsAboveBreakpoint } from "$app/components/useIsAboveBreakpoint";
 import { useRefToLatest } from "$app/components/useRefToLatest";
 import { WithTooltip } from "$app/components/WithTooltip";
 
+import { ContentPageAnalytics } from "./ContentPageAnalytics";
 import { FileEmbed, FileEmbedConfig } from "./FileEmbed";
 import { Page, PageTab, titleWithFallback } from "./PageTab";
 
@@ -843,6 +844,15 @@ const ContentTabContent = ({ selectedVariantId }: { selectedVariantId: string | 
                 ) : null}
                 {isDesktop ? (
                   <>
+                    {pages.length > 0 ? (
+                      <div className="stack rounded border border-border bg-background p-4">
+                        <ContentPageAnalytics
+                          productId={uniquePermalink}
+                          variantId={selectedVariantId}
+                          onPageClick={(pageId) => setSelectedPageId(pageId)}
+                        />
+                      </div>
+                    ) : null}
                     <div className="stack">
                       <ReviewForm permalink="" purchaseId="" review={null} preview />
                     </div>
